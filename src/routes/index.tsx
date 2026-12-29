@@ -1,6 +1,7 @@
 import { Link, createFileRoute } from '@tanstack/react-router'
 
 import { articles } from '#/articles'
+import { CompanyLogo } from '#/components/CompanyLogo'
 import { ProjectTile } from '#/components/ProjectTile'
 import { World } from '#/components/World'
 import { experience, links, projects, talks } from '#/content'
@@ -78,6 +79,7 @@ function Home() {
             <ul>
               {experience.map((job) => (
                 <li className="row job" key={job.company}>
+                  <CompanyLogo src={job.logo} />
                   <span className="job__company">{job.company}</span>
                   <span className="job__role">{job.role}</span>
                   <span className="row__meta">{job.dates}</span>

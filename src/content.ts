@@ -38,11 +38,22 @@ export const projects = [
 export const experience = [
   {
     company: 'scope (yc p26)',
+    logo: '/logos/scope.svg',
     role: 'founding engineer',
     dates: 'oct 2026 – present',
   },
-  { company: 'ergon', role: 'co-founder & cto', dates: 'jul – sep 2026' },
-  { company: 'stairling', role: 'ai engineer', dates: 'jun – aug 2026' },
+  {
+    company: 'ergon',
+    logo: '/logos/ergon.svg',
+    role: 'co-founder & cto',
+    dates: 'jul – sep 2026',
+  },
+  {
+    company: 'stairling',
+    logo: '/logos/stairling.png',
+    role: 'ai engineer',
+    dates: 'jun – aug 2026',
+  },
   {
     company: 'stealth',
     role: 'member of technical staff, rl environments',
@@ -50,11 +61,22 @@ export const experience = [
   },
   {
     company: 'rippletide',
+    logo: '/logos/rippletide.png',
     role: 'founding engineer',
     dates: 'oct 2025 – apr 2026',
   },
-  { company: 'trendtrack', role: 'product engineer', dates: 'jan – mar 2026' },
-  { company: 'linkpact', role: 'ai consultant', dates: 'jun – sep 2025' },
+  {
+    company: 'trendtrack',
+    logo: '/logos/trendtrack.png',
+    role: 'product engineer',
+    dates: 'jan – mar 2026',
+  },
+  {
+    company: 'linkpact',
+    logo: '/logos/linkpact.png',
+    role: 'ai consultant',
+    dates: 'jun – sep 2025',
+  },
 ]
 
 export const talks = [
