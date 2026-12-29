@@ -5,7 +5,20 @@ import { ProjectTile } from '#/components/ProjectTile'
 import { World } from '#/components/World'
 import { experience, links, projects, talks } from '#/content'
 
-export const Route = createFileRoute('/')({ component: Home })
+export const Route = createFileRoute('/')({
+  head: () => ({
+    meta: [{ property: 'og:url', content: 'https://boujaddi.com/' }],
+    links: [
+      // The card with buttons that Discord shows for the home page.
+      {
+        rel: 'discord:component-embed',
+        type: 'application/json',
+        href: 'https://boujaddi.com/discord-embed.json',
+      },
+    ],
+  }),
+  component: Home,
+})
 
 const month = new Intl.DateTimeFormat('en', {
   month: 'short',
