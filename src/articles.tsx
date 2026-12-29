@@ -27,7 +27,7 @@ export const articles: Article[] = [
     meta: 'february 4, 2026',
     published: '2026-02-04T14:46:00.000Z',
     summary:
-      '19 years old wrapper: got my first job. left my first job. won some hackathons. dropped out of university. got an awesome girlfriend. got a lot of rejections,…',
+      '19 years old wrapper: got my first job. left my first job. won some hackathons. dropped out of university. got a lot of rejections,…',
     body: (
       <>
         <p>19 years old wrapper:</p>
@@ -36,7 +36,6 @@ export const articles: Article[] = [
           <li>left my first job.</li>
           <li>won some hackathons.</li>
           <li>dropped out of university.</li>
-          <li>got an awesome girlfriend.</li>
           <li>got a lot of rejections, failed a lot.</li>
           <li>
             joined an awesome team at{' '}
