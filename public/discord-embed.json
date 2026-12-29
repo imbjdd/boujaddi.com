@@ -1,0 +1,36 @@
+{
+  "component": {
+    "type": 17,
+    "accent_color": 16740130,
+    "components": [
+      {
+        "type": 9,
+        "components": [
+          {
+            "type": 10,
+            "content": "## [salim boujaddi](https://boujaddi.com)\ni make ai things people actually use. founding engineer at scope (yc p26)"
+          }
+        ],
+        "accessory": { "type": 2, "style": 5, "label": "open", "url": "https://boujaddi.com" }
+      },
+      {
+        "type": 12,
+        "items": [
+          {
+            "media": { "url": "https://boujaddi.com/og.jpg" },
+            "description": "a voxel shiba by a campfire at night"
+          }
+        ]
+      },
+      { "type": 14, "divider": true, "spacing": 1 },
+      {
+        "type": 1,
+        "components": [
+          { "type": 2, "style": 5, "label": "x", "url": "https://x.com/salimboujaddi" },
+          { "type": 2, "style": 5, "label": "linkedin", "url": "https://www.linkedin.com/in/salim-boujaddi/" },
+          { "type": 2, "style": 5, "label": "github", "url": "https://github.com/imbjdd" }
+        ]
+      }
+    ]
+  }
+}
