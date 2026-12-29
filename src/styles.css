@@ -129,6 +129,18 @@ section h2 {
   font-size: 14px;
 }
 
+.job {
+  align-items: center;
+  gap: 12px;
+  padding-block: 7px;
+}
+
+.job__logo {
+  flex: none;
+  width: 28px;
+  height: 28px;
+}
+
 .job__company {
   flex: none;
   width: 124px;
@@ -386,14 +398,22 @@ section h2 {
 
   /* The role goes under the company, with the dates kept on the first line. */
   .job {
-    flex-wrap: wrap;
-    justify-content: space-between;
-    row-gap: 0;
+    display: grid;
+    grid-template-columns: 28px 1fr auto;
+    gap: 0 12px;
+    padding-block: 5px;
+  }
+
+  .job__logo {
+    grid-row: span 2;
+  }
+
+  .job__company {
+    width: auto;
   }
 
   .job__role {
-    flex-basis: 100%;
-    order: 1;
+    grid-area: 2 / 2 / auto / -1;
     font-size: 14px;
     line-height: 20px;
   }
@@ -419,6 +439,10 @@ section h2 {
 
   .tile__name {
     font-size: 12px;
+  }
+
+  .job {
+    column-gap: 8px;
   }
 
   .links {
