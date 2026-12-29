@@ -93,7 +93,7 @@ function tone(
   release(oscillator, [oscillator, gain])
 }
 
-/** Filtered noise: paper, a pen, a photo sliding on a table. */
+/** Filtered noise, for the breathy part of a cue. */
 function hiss(
   type: BiquadFilterType,
   from: number,
@@ -134,7 +134,7 @@ const cues: Record<Cue, () => void> = {
     hiss('bandpass', 2600, 900, 0, 0.16, 0.35)
     tone(990, 660, 0.03, 0.1, 0.2)
   },
-  // Picking a photo up off the wall and putting it back down.
+  // The dog in the footer jumping, then landing.
   lift: () => {
     hiss('highpass', 2400, 3600, 0, 0.07, 0.25)
     tone(300, 420, 0, 0.06, 0.2)
@@ -179,14 +179,12 @@ const clickable = 'a[href], button, [data-sound]'
 /**
  * Everything that reacts to the mouse ticks when the pointer reaches it. The
  * first matching row sets the pitch: the bigger the thing, the lower the tick.
- * Photos also rustle a little, like paper.
  */
-const hoverKinds: [selector: string, pitch: number, paper?: true][] = [
-  ['.print, .project-caption__name', 880, true],
-  ['.button, button', 1320],
-  ['.job, .entries li, .note', 1480],
-  ['.nav a, .socials a', 1760],
-  ['a[href]', 2090],
+const hoverKinds: [selector: string, pitch: number][] = [
+  ['.tile', 880],
+  ['button', 1320],
+  ['.row', 1480],
+  ['a[href]', 1760],
 ]
 const hoverable = hoverKinds.map(([selector]) => selector).join(', ')
 /** Hover ticks are at least this far apart, whatever the pointer crosses. */
@@ -199,13 +197,12 @@ const SWEEP_SPEED = 1.5
 
 function hover(element: Element) {
   if (!context || muted || reducedMotion?.matches) return
-  const [, pitch, paper] = hoverKinds.find(([selector]) =>
+  const [, pitch] = hoverKinds.find(([selector]) =>
     element.matches(selector),
   )!
   // A slight random detune keeps repeated ticks from sounding mechanical.
   const from = pitch * (0.98 + Math.random() * 0.04)
   tone(from, from * 0.92, 0, 0.04, 0.32, 'triangle')
-  if (paper) hiss('highpass', 3000, 4200, 0, 0.05, 0.12)
 }
 
 /** Listens for interactions across the whole document. Returns the cleanup. */
@@ -263,7 +260,7 @@ export function installSound() {
     }
 
     if (!pending) return
-    // Dragging a photo across the page, or audio still locked: drop it.
+    // A button is held down, or audio is still locked: drop it.
     if (event.buttons || context?.state !== 'running') {
       pending = undefined
       return
