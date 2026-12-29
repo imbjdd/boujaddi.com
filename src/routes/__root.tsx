@@ -1,8 +1,6 @@
 import { HeadContent, Scripts, createRootRoute } from '@tanstack/react-router'
 
-import serifItalic from '@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2?url'
-import serif from '@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2?url'
-import hand from '@fontsource/reenie-beanie/files/reenie-beanie-latin-400-normal.woff2?url'
+import geist from '@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url'
 
 import { SoundToggle } from '#/components/SoundToggle'
 
@@ -13,16 +11,7 @@ const description =
   'Product engineer building and shipping AI products from 0 to 1.'
 
 const ogImage = 'https://boujaddi.com/og.jpg'
-const ogImageAlt = 'i make ai things people actually use, beside photos of Salim'
-
-// All three are on screen on load, so fetch them before the CSS asks for them.
-const preloadedFonts = [serif, serifItalic, hand].map((href) => ({
-  rel: 'preload',
-  href,
-  as: 'font',
-  type: 'font/woff2',
-  crossOrigin: 'anonymous' as const,
-}))
+const ogImageAlt = 'i make ai things people actually use, above a voxel shiba by a campfire at night'
 
 export const Route = createRootRoute({
   head: () => ({
@@ -31,7 +20,7 @@ export const Route = createRootRoute({
       { name: 'viewport', content: 'width=device-width, initial-scale=1' },
       { title },
       { name: 'description', content: description },
-      { name: 'theme-color', content: '#EDE9E1' },
+      { name: 'theme-color', content: '#ffffff' },
       { property: 'og:title', content: title },
       { property: 'og:description', content: description },
       { property: 'og:type', content: 'website' },
@@ -45,7 +34,14 @@ export const Route = createRootRoute({
       { name: 'twitter:creator', content: '@salimboujaddi' },
     ],
     links: [
-      ...preloadedFonts,
+      // On screen on load, so fetch it before the CSS asks for it.
+      {
+        rel: 'preload',
+        href: geist,
+        as: 'font',
+        type: 'font/woff2',
+        crossOrigin: 'anonymous',
+      },
       { rel: 'stylesheet', href: appCss },
       { rel: 'icon', href: '/favicon.png' },
       { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },

@@ -1,8 +1,6 @@
 import { createFileRoute, notFound } from '@tanstack/react-router'
 
 import { articles } from '#/articles'
-import { InkTrail } from '#/components/InkTrail'
-import { Nav } from '#/components/Nav'
 import { links } from '#/content'
 
 const findArticle = (slug: string) => articles.find((a) => a.slug === slug)
@@ -34,30 +32,24 @@ function ArticlePage() {
   if (!article) return null
 
   return (
-    <div className="page">
-      <InkTrail />
-      <div className="band">
-        <main className="frame article">
-          <Nav />
-          <article className="article__column">
-            <a
-              className="hand article__back"
-              href="/#wrote"
-              data-sound="backward"
-            >
-              ← everything i wrote
-            </a>
-            <h1 className="display article__title">{article.title}</h1>
-            <time className="caption" dateTime={article.published}>
-              {article.meta}
-            </time>
-            <div className="article__body">{article.body}</div>
-            <a className="button" href={links.x}>
-              follow me on x <span aria-hidden="true">→</span>
-            </a>
-          </article>
-        </main>
-      </div>
-    </div>
+    <main className="column article">
+      <article>
+        <a
+          className="article__back"
+          href="/#wrote"
+          data-sound="backward"
+        >
+          ← everything i wrote
+        </a>
+        <h1 className="article__title">{article.title}</h1>
+        <time className="article__meta" dateTime={article.published}>
+          {article.meta}
+        </time>
+        <div className="article__body">{article.body}</div>
+        <a className="article__more" href={links.x}>
+          follow me on x <span aria-hidden="true">→</span>
+        </a>
+      </article>
+    </main>
   )
 }
